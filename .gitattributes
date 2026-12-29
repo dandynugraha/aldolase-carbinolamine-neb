@@ -1,0 +1,4 @@
+*.xyz text eol=lf
+*.cif text eol=lf
+*.inp text eol=lf
+*.py text eol=lf

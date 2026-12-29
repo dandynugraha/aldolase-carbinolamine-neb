@@ -1,0 +1,5 @@
+# Frekuensi numerik pada TS tahap a (adisi NZ->C2). Q=-4, M=1. Tanpa jangkar
+# agar analisis frekuensi bersih; harapan: tepat 1 frekuensi imajiner (NZ-C2).
+! Native-GFN2-xTB ALPB(water) NumFreq
+%freq Restart true end
+* xyzfile -4 1 TS_a.xyz

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aldolase · Lys229 attack on FBP · 3D viewer</title>
+<meta name="description" content="Cluster model of the first step of class I aldolase catalysis (Lys229 attacks C2 of FBP), computed with GFN2-xTB NEB-TS in ORCA. Interactive 3D structures and reaction path.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+<style>
+  :root{--bg:#F4F1EA;--ink:#14161B;--muted:#5D6370;--line:#DAD5C8;--acc:#2B45D6;--acc-soft:#E2E6FA;--card:#FBFAF6}
+  @media (prefers-color-scheme:dark){:root{--bg:#0D1117;--ink:#E9EBF1;--muted:#8D95A5;--line:#262C36;--acc:#5C78FF;--acc-soft:#18203F;--card:#121821}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Serif 4",Georgia,serif}
+  .mono{font-family:"Courier Prime",ui-monospace,monospace}
+  a{color:var(--acc);text-underline-offset:3px}
+  header{max-width:1180px;margin:0 auto;padding:40px 24px 8px}
+  .kicker{font:italic 400 15px/1.2 "Source Serif 4",Georgia,serif;color:var(--acc)}
+  h1{font-size:clamp(30px,4.4vw,52px);line-height:1.02;letter-spacing:-.02em;margin:12px 0 14px;font-weight:700}
+  .lede{max-width:760px;color:var(--muted);font-size:18px}
+  main{max-width:1180px;margin:0 auto;padding:18px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  .viewer-wrap{position:relative;background:var(--card);border:1px solid var(--line);border-radius:0;overflow:hidden;min-height:520px}
+  #viewer{position:absolute;inset:0}
+  .tabs{position:absolute;z-index:5;top:12px;left:12px;display:flex;gap:6px}
+  .tabs button,.ctl button{font:700 13px "Courier Prime",monospace;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 11px;border-radius:0;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .legend{position:absolute;z-index:5;left:12px;bottom:12px;font:12px "Courier Prime",monospace;color:var(--muted);background:color-mix(in srgb,var(--bg) 85%,transparent);padding:8px 10px;border-radius:0;max-width:calc(100% - 24px)}
+  .legend b{color:var(--ink)}
+  aside{display:flex;flex-direction:column;gap:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:0;padding:16px}
+  .panel h2{font-size:15px;font-weight:700;margin-bottom:10px}
+  .states{display:grid;gap:6px}
+  .state{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:0;background:var(--bg);cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+  .state[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+  .state .tag{font:700 12px "Courier Prime",monospace;color:var(--acc)}
+  .state .e{font:700 13px "Courier Prime",monospace}
+  .state small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+  .ctl{display:flex;gap:8px;margin-top:10px;align-items:center}
+  .ctl span{font:12px "Courier Prime",monospace;color:var(--muted)}
+  svg.profile{width:100%;height:auto;display:block}
+  .geo{width:100%;border-collapse:collapse;font:12.5px "Courier Prime",monospace}
+  .geo td{padding:4px 0;border-bottom:1px dashed var(--line)} .geo td:last-child{text-align:right}
+  section.text{max-width:1180px;margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  section.text h3{font-size:18px;margin-bottom:6px}
+  section.text p,section.text li{color:var(--muted)} section.text ul{padding-left:18px}
+  .poster{display:block;border:1px solid var(--line);border-radius:0;overflow:hidden} .poster img{width:100%;display:block}
+  footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">BIF2212 Fundamentals of Molecular Mechanisms, group project, IPB University, 2026</div>
+  <h1>Carbinolamine formation by Lys229<br>in rabbit muscle aldolase</h1>
+  <p class="lede">A 95-atom model of the active site of rabbit muscle aldolase (PDB 6ALD with the substrate pose from 1ZAI). We traced how the NZ atom of Lys229 attacks C2 of fructose-1,6-bisphosphate and how one proton then moves to O2, using GFN2-xTB with NEB-TS in ORCA 6.1.</p>
+</header>
+
+<main>
+  <div class="viewer-wrap">
+    <div class="tabs" role="group" aria-label="View">
+      <button id="tab-cluster" aria-pressed="true">Cluster</button>
+      <button id="tab-enzyme" aria-pressed="false">Whole enzyme (6ALD)</button>
+    </div>
+    <div id="viewer" aria-label="3D molecular viewer"></div>
+    <div class="legend" id="legend">Drag to rotate · scroll to zoom · <b>NZ</b> Lys229 · <b>C2</b>, <b>O2</b> substrate · <b>H*</b> the proton that moves</div>
+  </div>
+
+  <aside>
+    <div class="panel">
+      <h2>States along the path</h2>
+      <div class="states" id="states"></div>
+      <div class="ctl">
+        <button id="play">▶ Play path</button>
+        <span id="frame">16 frames · NEB-TS</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Energy relative to R (kcal/mol)</h2>
+      <svg class="profile" id="profile" viewBox="0 0 300 150" role="img" aria-label="Energy profile"></svg>
+    </div>
+    <div class="panel">
+      <h2>Key distances (Å)</h2>
+      <table class="geo" id="geo"></table>
+    </div>
+  </aside>
+</main>
+
+<section class="text">
+  <div>
+    <h3>Results</h3>
+    <p>In this model the attack has almost no barrier: 1.1 kcal/mol from R to the first transition state, ending in a zwitterion Z (NZ⁺–C2, O2⁻). Moving the proton from NZ to O2 costs 20.3 kcal/mol from Z, so that is the slow step. The carbinolamine I ends 23.4 kcal/mol below R. Each transition state has one large imaginary frequency along the expected motion (−107 and −1521 cm⁻¹).</p>
+  </div>
+  <div>
+    <h3>Limits</h3>
+    <ul>
+      <li>GFN2-xTB is semi-empirical, so the energies are for comparison only. They are not real barriers.</li>
+      <li>95 atoms with implicit water (ALPB) and no explicit water, so a water-assisted proton relay was not tested.</li>
+      <li>6ALD is the K146A mutant, and the substrate pose was borrowed from 1ZAI.</li>
+      <li>Both transition states also have small imaginary modes (below 52 cm⁻¹) at the cut ends of the cluster.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Poster</h3>
+    <a class="poster" href="poster/poster-K10.pdf"><img src="poster/poster-K10.jpg" alt="Poster of the K10 project" loading="lazy"></a>
+  </div>
+</section>
+
+<footer>
+  Group K10: Firman Jun Fachri, Muhammad Dandy Nugraha, Husna Sofia, Renata Keyla M. N. · Supervised by Dr. Luthfan Irfana. ·
+  Files: <a href="https://github.com/dandynugraha/aldolase-carbinolamine-neb">GitHub repository</a> ·
+  Structures: <a href="https://www.rcsb.org/structure/6ALD">6ALD</a>, <a href="https://www.rcsb.org/structure/1ZAI">1ZAI</a> (RCSB PDB). Viewer: <a href="https://3dmol.csb.pitt.edu/">3Dmol.js</a>.
+</footer>
+
+<script>
+const STATES = [
+  {id:"R",   file:"structures/cluster/R.xyz",    e:0.0,   h:31, note:"FBP carbonyl, Lys229 not yet bonded"},
+  {id:"TS a",file:"structures/cluster/TS_a.xyz", e:1.1,   h:31, note:"NZ approaching C2"},
+  {id:"Z",   file:"structures/cluster/Z.xyz",    e:-13.7, h:31, note:"zwitterion NZ⁺–C2, O2⁻"},
+  {id:"TS b",file:"structures/cluster/TS_b.xyz", e:6.5,   h:32, note:"H* halfway between NZ and O2"},
+  {id:"I",   file:"structures/cluster/I.xyz",    e:-23.4, h:32, note:"carbinolamine, O2–H"},
+];
+const NZ = 22, C2 = 73, O2 = 74;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const viewer = $3Dmol.createViewer(document.getElementById("viewer"), {backgroundColor: css("--card"), antialias: true});
+const cache = {};
+const get = f => cache[f] ??= fetch(f).then(r => r.text());
+let mode = "cluster", current = 0, playing = false;
+
+function xyzAtoms(txt){ const L = txt.trim().split(/\r?\n/), n = +L[0];
+  return L.slice(2, 2 + n).map(l => { const [el,x,y,z] = l.trim().split(/\s+/); return {el, p:[+x,+y,+z]}; }); }
+const dist = (a,b) => Math.hypot(a.p[0]-b.p[0], a.p[1]-b.p[1], a.p[2]-b.p[2]);
+
+function styleCluster(m, hIdx){
+  viewer.setStyle({}, {stick:{radius:0.13, colorscheme:"grayCarbon"}, sphere:{scale:0.18, colorscheme:"grayCarbon"}});
+  const acc = css("--acc");
+  viewer.setStyle({index:[NZ, C2, O2, hIdx]}, {stick:{radius:0.17, colorscheme:"default"}, sphere:{scale:0.32, colorscheme:"default"}});
+  viewer.removeAllLabels(); viewer.removeAllShapes();
+  const atoms = m.selectedAtoms({});
+  [[NZ,"NZ"],[C2,"C2"],[O2,"O2"],[hIdx,"H*"]].forEach(([i,t]) => { const a = atoms[i];
+    viewer.addLabel(t, {position:{x:a.x,y:a.y,z:a.z}, fontSize:13, fontColor:"#fff", backgroundColor:acc, backgroundOpacity:0.95, borderRadius:4, inFront:true}); });
+  const line = (i,j) => viewer.addCylinder({start:atoms[i], end:atoms[j], radius:0.045, dashed:true, color:acc, fromCap:1, toCap:1});
+  line(NZ, C2); line(hIdx, O2);
+}
+
+async function showState(i){
+  current = i; mode = "cluster"; setTabs();
+  const s = STATES[i], txt = await get(s.file);
+  viewer.clear(); const m = viewer.addModel(txt, "xyz"); styleCluster(m, s.h);
+  viewer.zoomTo({index:[NZ, C2, O2, s.h, 30, 60]}); viewer.zoom(0.55); viewer.render();
+  document.querySelectorAll(".state").forEach((b,k) => b.setAttribute("aria-pressed", k === i));
+  const A = xyzAtoms(txt);
+  document.getElementById("geo").innerHTML =
+    [["NZ–C2", dist(A[NZ],A[C2])], ["C2–O2", dist(A[C2],A[O2])], ["H*–NZ", dist(A[s.h],A[NZ])], ["H*–O2", dist(A[s.h],A[O2])]]
+      .map(([k,v]) => `<tr><td>${k}</td><td>${v.toFixed(2)}</td></tr>`).join("");
+  drawProfile(i);
+  document.getElementById("legend").innerHTML = `<b>${s.id}</b> · ${s.note} · drag to rotate, scroll to zoom`;
+}
+
+async function play(){
+  if (playing) return; playing = true; document.getElementById("play").textContent = "■ Playing";
+  const [a, b] = await Promise.all([get("structures/cluster/path_a_R_to_Z.xyz"), get("structures/cluster/path_b_Z_to_I.xyz")]);
+  const split = t => { const L = t.trim().split(/\r?\n/), n = +L[0], out = []; for (let k = 0; k + n + 2 <= L.length; k += n + 2) out.push(L.slice(k, k + n + 2).join("\n")); return out; };
+  const frames = [...split(a).map(f => [f,31]), ...split(b).map(f => [f,32])];
+  for (let k = 0; k < frames.length && playing; k++){
+    viewer.clear(); const m = viewer.addModel(frames[k][0], "xyz"); styleCluster(m, frames[k][1]);
+    if (k === 0){ viewer.zoomTo({index:[NZ, C2, O2, 31, 30, 60]}); viewer.zoom(0.55); }
+    viewer.render(); document.getElementById("frame").textContent = `frame ${k+1}/${frames.length} · ${k < 8 ? "step a: attack" : "step b: proton moves"}`;
+    await new Promise(r => setTimeout(r, 450));
+  }
+  playing = false; document.getElementById("play").textContent = "▶ Play path"; document.getElementById("frame").textContent = "16 frames · NEB-TS";
+  showState(4);
+}
+
+async function showEnzyme(){
+  mode = "enzyme"; setTabs(); playing = false;
+  const txt = await get("structures/pdb/6ALD.cif");
+  viewer.clear(); viewer.removeAllLabels(); viewer.removeAllShapes();
+  viewer.addModel(txt, "cif");
+  viewer.setStyle({}, {cartoon:{color:"spectrum", opacity:0.85}});
+  const site = {chain:"A", resi:[33,187,229,271,300,303]};
+  viewer.setStyle(site, {cartoon:{color:"spectrum", opacity:0.85}, stick:{radius:0.2, colorscheme:"grayCarbon"}});
+  viewer.setStyle({hetflag:true, not:{resn:"HOH"}}, {stick:{radius:0.22, colorscheme:"orangeCarbon"}});
+  viewer.setStyle({resn:"HOH"}, {});
+  viewer.addResLabels(site, {fontSize:11, fontColor:"#fff", backgroundColor:css("--acc"), backgroundOpacity:0.9, inFront:true});
+  viewer.zoomTo(); viewer.render();
+  document.getElementById("legend").innerHTML = "<b>6ALD</b> tetramer · chain A active site as sticks (Asp33, Glu187, Lys229, Ser271, Ser300, Arg303) · ligand in orange";
+}
+
+function setTabs(){ document.getElementById("tab-cluster").setAttribute("aria-pressed", mode === "cluster");
+                    document.getElementById("tab-enzyme").setAttribute("aria-pressed", mode === "enzyme"); }
+
+function drawProfile(active){
+  const W = 300, H = 150, xs = STATES.map((_,i) => 22 + i * (W - 44) / 4), Y = e => 18 + (9 - e) / 35 * (H - 46);
+  let d = "";
+  for (let i = 0; i < 4; i++){ const x0=xs[i], x1=xs[i+1], y0=Y(STATES[i].e), y1=Y(STATES[i+1].e), xm=(x0+x1)/2;
+    d += `${i?"":`M${x0},${y0}`} C${xm},${y0} ${xm},${y1} ${x1},${y1}`; }
+  const acc = css("--acc"), ink = css("--ink"), muted = css("--muted");
+  document.getElementById("profile").innerHTML =
+    `<path d="${d}" fill="none" stroke="${acc}" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>` +
+    STATES.map((s,i) => `<g style="cursor:pointer" onclick="showState(${i})">
+      <rect x="${xs[i]-13}" y="${Y(s.e)-3}" width="26" height="6" rx="3" fill="${i===active?acc:ink}"/>
+      <text x="${xs[i]}" y="${Y(s.e) + (s.e < 0 || i === 0 ? 18 : -9)}" text-anchor="middle" font-family="Courier Prime" font-size="10" font-weight="600" fill="${i===active?acc:muted}">${s.id} ${s.e>0?"+":""}${s.e.toFixed(1)}</text></g>`).join("");
+}
+
+document.getElementById("states").innerHTML = STATES.map((s,i) =>
+  `<button class="state" aria-pressed="false" onclick="showState(${i})"><span class="tag">${s.id}</span><span><small>${s.note}</small></span><span class="e">${s.e>0?"+":""}${s.e.toFixed(1)}</span></button>`).join("");
+document.getElementById("play").onclick = () => playing ? (playing = false) : play();
+document.getElementById("tab-cluster").onclick = () => showState(current);
+document.getElementById("tab-enzyme").onclick = showEnzyme;
+showState(0);
+</script>
+</body>
+</html>

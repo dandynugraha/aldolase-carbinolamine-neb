@@ -1,0 +1,15 @@
+# NEB-TS (frekuensi dihitung terpisah: Freq tidak bisa digabung untuk xTB), tahap b. Jalur awal = hasil NEB biasa (neb_b_MEP.allxyz).
+# Q = -4, M = 1, jangkar sama seperti semua hitungan K10.
+! Native-GFN2-xTB ALPB(water) NEB-TS
+%neb
+  NEB_END_XYZFILE "opt_I2.xyz"
+  NImages 6
+  Restart_ALLXYZFile "neb_b_MEP.allxyz"
+end
+%geom
+  MaxIter 500
+  Constraints
+    { C 0 C } { C 1 C } { C 7 C } { C 8 C } { C 17 C } { C 18 C } { C 33 C } { C 34 C } { C 39 C } { C 40 C } { C 45 C } { C 46 C } { C 64 C } { C 80 C }
+  end
+end
+* xyzfile -4 1 Zs.xyz
